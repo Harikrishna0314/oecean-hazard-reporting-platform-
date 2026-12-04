@@ -85,13 +85,57 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .toast{position:fixed;right:18px;bottom:18px;z-index:3000;max-width:420px;padding:11px 13px;border-radius:7px;background:#142d3b;border:1px solid #2c5265;box-shadow:0 10px 30px rgba(0,0,0,.16);color:#fff;font-size:10px;transform:translateY(18px);opacity:0;pointer-events:none;transition:all .2s ease}.toast.show{opacity:1;transform:translateY(0)}.footer{padding:20px 1px 4px;color:#8a96a3;font-size:8px;line-height:1.6}
 @media(max-width:1050px){.topbar{width:210px}.shell{margin-left:210px;max-width:calc(100vw - 210px);padding:22px}.hero,.dashboard-grid,.map-layout,.analytics-grid,.admin-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.topbar{position:relative;width:100%;height:auto}.topbar-inner{padding:13px 12px}.brand{padding-bottom:12px}.top-actions{grid-template-columns:repeat(3,1fr);border-bottom:0;padding-bottom:8px}.nav{display:flex;overflow-x:auto;padding:4px 0 0}.nav:before{display:none}.nav button{width:auto;flex:0 0 auto;border-left:0;border-bottom:2px solid transparent}.nav button.active{border-left:0;border-bottom-color:var(--primary)}.shell{margin-left:0;max-width:none;padding:16px 12px 28px}.hero-card{padding:23px}.hero-card h1{font-size:33px}.map-toolbar{top:10px;left:48px;max-width:calc(100% - 58px);gap:5px}.map-toolbar button{padding:7px 9px;font-size:9px}#map{min-height:460px}.metrics{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-full{grid-column:auto}.severity-choices{grid-template-columns:repeat(2,1fr)}#map{min-height:460px}}
+
+/* User-selectable dark theme */
+body.dark-theme{
+  color-scheme:dark;
+  --bg:#08131d;--surface:#101f2b;--surface-soft:#142634;--surface-muted:#1a2d3b;
+  --sidebar:#06131d;--sidebar-2:#0b2230;--border:#263b49;--border-strong:#36505f;
+  --text:#e4edf3;--muted:#a2b3bf;--muted-2:#8296a4;
+  --primary:#22b8d6;--primary-dark:#50c8df;
+  --shadow:0 1px 2px rgba(0,0,0,.22),0 8px 24px rgba(0,0,0,.18);
+}
+body.dark-theme .hero-card h1,body.dark-theme .card-title,body.dark-theme .empty-feed-title{color:#e7f0f5}
+body.dark-theme .hero-card:before{border-color:#244655}
+body.dark-theme .hero-card:after{border-color:#1c3948}
+body.dark-theme .button-secondary,body.dark-theme .field input,body.dark-theme .field select,
+body.dark-theme .field textarea,body.dark-theme .severity-choices button,
+body.dark-theme .admin-table select,body.dark-theme .admin-table input{
+  color:var(--text);background:#172b39;border-color:var(--border-strong)
+}
+body.dark-theme .button-secondary:hover,body.dark-theme .button-ghost:hover{background:#203847;color:#f2f7fa}
+body.dark-theme .button-ghost{color:#a8bac6}
+body.dark-theme .feed-item{background:#122431}
+body.dark-theme .feed-icon{background:#173744;border-color:#285160}
+body.dark-theme .empty-feed{background:linear-gradient(180deg,#132735 0%,#10212d 100%);border-color:#38505e}
+body.dark-theme .empty-feed-mark{background:#173744;border-color:#285160;color:#69d2e5}
+body.dark-theme .condition-row{background:#142735}
+body.dark-theme .alert-box.warn{background:#332b19;border-color:#665027;color:#f1cc75}
+body.dark-theme .alert-box.danger{background:#351e26;border-color:#6b3540;color:#ffabb4}
+body.dark-theme .alert-box.safe{background:#153128;border-color:#285c49;color:#8de0ba}
+body.dark-theme .field label,body.dark-theme .admin-table th{color:#a8bac6}
+body.dark-theme .field input::placeholder,body.dark-theme .field textarea::placeholder{color:#718795}
+body.dark-theme .severity-choices button{color:#a8bac6}
+body.dark-theme .severity-choices button.selected{color:#7bdced;background:#123542;border-color:#28758a}
+body.dark-theme .bar{background:#263b49}
+body.dark-theme .switch{background:#263b49;border-color:#466071}
+body.dark-theme .switch:after{background:#9aabb6}
+body.dark-theme .switch.on{background:#164b3b;border-color:#28785c}
+body.dark-theme .admin-table th,body.dark-theme .admin-table td{border-color:var(--border)}
+body.dark-theme .leaflet-popup-content-wrapper,body.dark-theme .leaflet-popup-tip{background:#142735;color:#e4edf3}
+body.dark-theme .leaflet-control-zoom a{background:#142735;color:#e4edf3;border-color:#36505f}
+body.dark-theme .leaflet-control-attribution{background:rgba(12,27,38,.8);color:#a8bac6}
+body.dark-theme .leaflet-control-attribution a{color:#69cce0}
+#theme-toggle{font:inherit}
+@media(max-width:720px){.top-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#theme-toggle{min-height:30px}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><div class="brand-mark">🌊</div><div><div class="brand-title">OceanGuard</div><div class="brand-subtitle">Ocean Hazard Intelligence & Response Platform</div></div></div>
-    <div class="top-actions"><span class="pill live" id="system-status">● SYSTEM READY</span><span class="pill free">FREE DATA STACK</span><span class="pill" id="clock">--:--:-- IST</span></div>
+    <div class="top-actions"><span class="pill live" id="system-status">● SYSTEM READY</span><span class="pill free">FREE DATA STACK</span><span class="pill" id="clock">--:--:-- IST</span><button class="pill" id="theme-toggle" type="button" aria-pressed="false" title="Switch color theme">☾ Dark mode</button></div>
   </div>
   <nav class="nav" aria-label="Primary navigation">
     <button class="active" data-panel="dashboard">Dashboard</button><button data-panel="map-panel">Live Map</button><button data-panel="report-panel">Report Hazard</button><button data-panel="analytics-panel">Analytics</button><button data-panel="admin-panel">Control Room</button>
@@ -218,6 +262,24 @@ async function enterAdminConsole(){const me=await api("/api/auth/me");if(!me.use
 async function loadAdminReports(){const data=await api("/api/reports?limit=200"),body=el("admin-report-table"),statuses=["Pending","Verified","Resolved","Rejected"],severities=["Low","Medium","High","Critical"];body.innerHTML=data.reports.map(report=>'<tr data-report-row="'+report.id+'"><td><strong>'+escapeHtml(report.report_code||("#"+report.id))+'</strong><br>'+escapeHtml(report.title)+'<br><span style="color:#7295ad">'+escapeHtml(report.location_name)+'</span></td><td><select data-role="severity">'+severities.map(value=>'<option '+(value===report.severity?"selected":"")+'>'+value+'</option>').join("")+'</select></td><td><select data-role="status">'+statuses.map(value=>'<option '+(value===report.status?"selected":"")+'>'+value+'</option>').join("")+'</select></td><td><input data-role="notes" value="'+escapeHtml(report.admin_notes||"")+'" maxlength="2000"></td><td><button class="button-secondary" data-save-report="'+report.id+'">Save</button></td></tr>').join("");body.querySelectorAll("[data-save-report]").forEach(button=>button.addEventListener("click",async()=>{const row=body.querySelector('[data-report-row="'+button.dataset.saveReport+'"]');try{await api("/api/reports/"+button.dataset.saveReport,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:row.querySelector('[data-role="status"]').value,severity:row.querySelector('[data-role="severity"]').value,admin_notes:row.querySelector('[data-role="notes"]').value})});showToast("Report updated.");await Promise.all([loadReports(),loadAnalytics(),loadAdminReports()])}catch(error){showToast(error.message||"Unable to update report",false)}}))}
 async function loadAdminUsers(){const data=await api("/api/users"),body=el("admin-user-table");body.innerHTML=data.users.map(user=>'<tr data-user-row="'+user.id+'"><td><strong>'+escapeHtml(user.username)+'</strong><br>'+escapeHtml(user.full_name)+'<br><span style="color:#7295ad">'+escapeHtml(user.email)+'</span></td><td><select data-user-role>'+["user","moderator","admin"].map(role=>'<option value="'+role+'" '+(role===user.role?"selected":"")+'>'+role+'</option>').join("")+'</select></td><td><select data-user-status>'+["active","suspended"].map(status=>'<option value="'+status+'" '+(status===user.status?"selected":"")+'>'+status+'</option>').join("")+'</select></td><td>'+Number(user.report_count)+'</td></tr>').join("");body.querySelectorAll("[data-user-role]").forEach(control=>control.addEventListener("change",async()=>{const row=control.closest("tr");try{await api("/api/users/"+row.dataset.userRow+"/role",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:control.value})});showToast("User role updated.")}catch(error){showToast(error.message||"Unable to update role",false)}}));body.querySelectorAll("[data-user-status]").forEach(control=>control.addEventListener("change",async()=>{const row=control.closest("tr");try{await api("/api/users/"+row.dataset.userRow+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:control.value})});showToast("User status updated.")}catch(error){showToast(error.message||"Unable to update status",false)}}))}
 el("admin-login-form").addEventListener("submit",adminLogin);el("admin-refresh-reports").addEventListener("click",async()=>{try{await Promise.all([loadAdminReports(),loadReports(),loadAnalytics()]);showToast("Control Room refreshed.")}catch(error){showToast(error.message||"Refresh failed",false)}});el("admin-logout").addEventListener("click",()=>{state.adminToken="";sessionStorage.removeItem("oceanguard_admin_token");el("admin-login-card").classList.remove("admin-hidden");el("admin-console").classList.add("admin-hidden");showToast("Signed out.")});
+
+const themeToggle=el("theme-toggle");
+function applyTheme(theme){
+  const dark=theme==="dark";
+  document.body.classList.toggle("dark-theme",dark);
+  themeToggle.textContent=dark?"☀ Light mode":"☾ Dark mode";
+  themeToggle.setAttribute("aria-pressed",String(dark));
+  themeToggle.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#08131d":"#0b1d2a");
+}
+const savedTheme=localStorage.getItem("oceanguard-theme");
+applyTheme(savedTheme==="dark"?"dark":"light");
+themeToggle.addEventListener("click",()=>{
+  const next=document.body.classList.contains("dark-theme")?"light":"dark";
+  localStorage.setItem("oceanguard-theme",next);
+  applyTheme(next);
+});
+
 async function bootstrap(){try{const config=await api("/api/config");state.config={...state.config,...config}}catch(error){}initMap();const now=new Date();el("report-date").value=now.toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});el("report-time").value=now.toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});const results=await Promise.allSettled([loadCategories(),loadReports(),loadTracking(),loadAnalytics(),loadConditionsAtFocus()]);if(results.some(result=>result.status==="rejected")){el("system-status").textContent="● PARTIAL DATA";el("system-status").classList.remove("live");showToast("Some external data failed to load; core reporting remains available.",false)}if(state.adminToken){try{await enterAdminConsole()}catch(error){state.adminToken="";sessionStorage.removeItem("oceanguard_admin_token")}}setInterval(async()=>{try{await Promise.all([loadReports(),loadTracking(),loadAnalytics()])}catch(error){}},10000)}bootstrap();
 </script>
 </body>
